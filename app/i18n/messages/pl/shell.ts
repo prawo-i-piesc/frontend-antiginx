@@ -40,7 +40,7 @@ const shell: Messages["shell"] = {
   closeMenu: "Zamknij menu",
   lightTheme: "Włącz jasny motyw",
   darkTheme: "Włącz ciemny motyw",
-  notifications: "Powiadomienia – wkrótce",
+  notifications: "Powiadomienia",
 };
 
 export default shell;

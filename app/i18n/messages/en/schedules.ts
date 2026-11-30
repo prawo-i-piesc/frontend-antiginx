@@ -86,6 +86,7 @@ const schedules = {
       PRO_REQUIRED: "Skipped, needs Pro",
       QUEUE_UNAVAILABLE: "Skipped, the queue was down",
       INVALID_TARGET: "Skipped, address not allowed",
+      TERM_MISSED: "Skipped, the term passed during an outage",
     },
     runs: (count: number) => `${count} ${pluralEn(count, "scan", "scans")}`,
     history: (url: string) => `Scans started by the schedule for ${url}`,

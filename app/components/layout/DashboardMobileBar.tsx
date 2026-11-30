@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { NotificationsBell } from "@/app/components/layout/Notifications";
 import { iconButtonClass } from "@/app/components/ui/buttonStyles";
 import { useI18n } from "@/app/i18n/I18nProvider";
 
@@ -43,6 +44,9 @@ export default function DashboardMobileBar({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logotype.png" alt={t.common.homeLink} className="h-6 w-auto invert dark:invert-0" />
       </Link>
+      <div className="ml-auto">
+        <NotificationsBell />
+      </div>
     </header>
   );
 }

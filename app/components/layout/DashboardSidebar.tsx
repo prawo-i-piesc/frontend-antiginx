@@ -6,6 +6,7 @@ import { useId } from "react";
 import NavLink from "@/app/components/interface/NavLink";
 import { iconButtonClass } from "@/app/components/ui/buttonStyles";
 import RailTooltip from "@/app/components/ui/RailTooltip";
+import { NotificationsBell } from "@/app/components/layout/Notifications";
 import { useI18n } from "@/app/i18n/I18nProvider";
 import type { Messages } from "@/app/i18n/messages";
 import type { Plan } from "@/app/lib/billingApi";
@@ -320,18 +321,7 @@ function AccountControls({ side, onLogout }: { side: "right" | "top"; onLogout: 
           <i className={theme === "dark" ? "ri-sun-line" : "ri-moon-line"} aria-hidden="true" />
         </button>
       </RailTooltip>
-      {/* Not built yet. aria-disabled rather than disabled, so it still takes
-          focus and the pointer, and the tooltip can say so. */}
-      <RailTooltip label={t.shell.notifications} side={side}>
-        <button
-          type="button"
-          aria-disabled="true"
-          aria-label={t.shell.notifications}
-          className={`${iconButtonClass("ghost")} aria-disabled:hover:bg-transparent aria-disabled:hover:text-zinc-700 dark:aria-disabled:hover:text-zinc-300`}
-        >
-          <i className="ri-notification-3-line" aria-hidden="true" />
-        </button>
-      </RailTooltip>
+      <NotificationsBell tooltip={side} />
       <RailTooltip label={t.shell.logout} side={side}>
         <button
           type="button"
