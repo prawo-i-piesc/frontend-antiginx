@@ -9,6 +9,7 @@ import landing from "./landing";
 import legal from "./legal";
 import meta from "./meta";
 import notFound from "./notFound";
+import notifications from "./notifications";
 import password from "./password";
 import pricing from "./pricing";
 import profile from "./profile";
@@ -29,6 +30,7 @@ const en = {
   common,
   meta,
   shell,
+  notifications,
   scan,
   landing,
   pricing,

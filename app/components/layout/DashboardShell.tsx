@@ -8,6 +8,7 @@ import DashboardSidebar, {
   type DashboardPage,
 } from "@/app/components/layout/DashboardSidebar";
 import DashboardMobileBar from "@/app/components/layout/DashboardMobileBar";
+import { NotificationsProvider } from "@/app/components/layout/Notifications";
 import { MAIN_CONTENT_ID } from "@/app/components/ui/SkipLink";
 import useMediaQuery from "@/app/hooks/useMediaQuery";
 import useProfile from "@/app/hooks/useProfile";
@@ -115,52 +116,54 @@ export default function DashboardShell({ area, activePage, mainClassName = "", c
   }, [drawerOpen, closeDrawer]);
 
   return (
-    <div className="h-dvh bg-zinc-200 transition-colors lg:flex dark:bg-zinc-950">
-      <DashboardSidebar
-        id={SIDEBAR_ID}
-        area={area}
-        activePage={activePage}
-        open={drawerOpen}
-        drawer={drawerOpen}
-        collapsed={collapsed}
-        onToggleCollapsed={() => setCollapsed(!collapsed)}
-        onClose={closeDrawer}
-        closeButtonRef={closeButtonRef}
-        profileName={profileName}
-        profilePlan={profilePlan}
-        canAdminister={user?.role === "admin"}
-        onLogout={() => void logout()}
-      />
-
-      <div className="flex h-dvh min-w-0 flex-1 flex-col" inert={drawerOpen}>
-        <DashboardMobileBar
-          sidebarOpen={sidebarOpen}
-          sidebarId={SIDEBAR_ID}
-          onToggleSidebar={() => (sidebarOpen ? closeDrawer() : setSidebarOpen(true))}
-          menuButtonRef={menuButtonRef}
+    <NotificationsProvider>
+      <div className="h-dvh bg-zinc-200 transition-colors lg:flex dark:bg-zinc-950">
+        <DashboardSidebar
+          id={SIDEBAR_ID}
+          area={area}
+          activePage={activePage}
+          open={drawerOpen}
+          drawer={drawerOpen}
+          collapsed={collapsed}
+          onToggleCollapsed={() => setCollapsed(!collapsed)}
+          onClose={closeDrawer}
+          closeButtonRef={closeButtonRef}
+          profileName={profileName}
+          profilePlan={profilePlan}
+          canAdminister={user?.role === "admin"}
+          onLogout={() => void logout()}
         />
 
-        <main
-          id={MAIN_CONTENT_ID}
-          tabIndex={-1}
-          // Every page mounts its own shell, so page-in plays on each move between views.
-          // Relative, so absolutely positioned content (sr-only labels among it) is
-          // placed in this scroll area and clipped by it. Without a positioned
-          // ancestor it is placed against the document and lengthens the whole page.
-          className={`page-in @container relative flex-1 overflow-y-auto bg-zinc-100 dark:bg-zinc-950 scrollbar-theme focus:outline-none ${mainClassName}`}
-        >
-          {children}
-        </main>
+        <div className="flex h-dvh min-w-0 flex-1 flex-col" inert={drawerOpen}>
+          <DashboardMobileBar
+            sidebarOpen={sidebarOpen}
+            sidebarId={SIDEBAR_ID}
+            onToggleSidebar={() => (sidebarOpen ? closeDrawer() : setSidebarOpen(true))}
+            menuButtonRef={menuButtonRef}
+          />
+
+          <main
+            id={MAIN_CONTENT_ID}
+            tabIndex={-1}
+            // Every page mounts its own shell, so page-in plays on each move between views.
+            // Relative, so absolutely positioned content (sr-only labels among it) is
+            // placed in this scroll area and clipped by it. Without a positioned
+            // ancestor it is placed against the document and lengthens the whole page.
+            className={`page-in @container relative flex-1 overflow-y-auto bg-zinc-100 dark:bg-zinc-950 scrollbar-theme focus:outline-none ${mainClassName}`}
+          >
+            {children}
+          </main>
+        </div>
+
+        {drawerOpen ? (
+          <div
+            aria-hidden="true"
+            className="animate-fade-in fixed inset-0 z-40 bg-black/30 backdrop-blur-[2px] lg:hidden dark:bg-black/60"
+            onClick={closeDrawer}
+          />
+        ) : null}
       </div>
-
-      {drawerOpen ? (
-        <div
-          aria-hidden="true"
-          className="animate-fade-in fixed inset-0 z-40 bg-black/30 backdrop-blur-[2px] lg:hidden dark:bg-black/60"
-          onClick={closeDrawer}
-        />
-      ) : null}
-    </div>
+    </NotificationsProvider>
   );
 }
 

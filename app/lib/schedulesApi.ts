@@ -12,7 +12,7 @@ export const SCHEDULE_FREQUENCIES = ["daily", "weekly", "monthly"] as const;
 export type ScheduleFrequency = (typeof SCHEDULE_FREQUENCIES)[number];
 
 /** Why the last term passed without a scan. */
-export type ScheduleError = "PRO_REQUIRED" | "QUEUE_UNAVAILABLE" | "INVALID_TARGET";
+export type ScheduleError = "PRO_REQUIRED" | "QUEUE_UNAVAILABLE" | "INVALID_TARGET" | "TERM_MISSED";
 
 /** The last day of the month a schedule can pick: every month has it. */
 export const MAX_MONTH_DAY = 28;

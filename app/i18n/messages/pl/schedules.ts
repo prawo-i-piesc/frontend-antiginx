@@ -80,6 +80,7 @@ const schedules: Messages["schedules"] = {
       PRO_REQUIRED: "Pominięty, wymaga Pro",
       QUEUE_UNAVAILABLE: "Pominięty, kolejka nie działała",
       INVALID_TARGET: "Pominięty, niedozwolony adres",
+      TERM_MISSED: "Pominięty, termin minął podczas awarii",
     },
     runs: (count) => `${count} ${pluralPl(count, "skan", "skany", "skanów")}`,
     history: (url) => `Skany z harmonogramu dla ${url}`,

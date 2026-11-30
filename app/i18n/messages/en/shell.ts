@@ -40,7 +40,7 @@ const shell = {
   closeMenu: "Close menu",
   lightTheme: "Switch to light theme",
   darkTheme: "Switch to dark theme",
-  notifications: "Notifications — coming soon",
+  notifications: "Notifications",
 };
 
 export default shell;
